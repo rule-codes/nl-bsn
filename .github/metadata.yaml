@@ -1,0 +1,11 @@
+# .github/metadata.yaml
+description: "Swift implementation of the Dutch citizen service number (burgerservicenummer, BSN) as RvIG defines it."
+topics:
+  - standards
+  - netherlands
+  - bsn
+  - burgerservicenummer
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
