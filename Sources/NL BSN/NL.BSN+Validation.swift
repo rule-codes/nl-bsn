@@ -10,7 +10,7 @@ extension NL.BSN {
             throw .invalidLength(bytes.count)
         }
         let digits = bytes.map { $0 - UInt8(ascii: "0") }
-        guard digits.contains(where: { $0 != 0 }), Check.Digit.Eleven.isSatisfied(by: digits) else {
+        guard digits.contains(where: { $0 != 0 }), CheckDigit.Eleven.isSatisfied(by: digits) else {
             throw .invalidChecksum
         }
         self.value = bytes.count == 8 ? "0" + String(text) : String(text)
