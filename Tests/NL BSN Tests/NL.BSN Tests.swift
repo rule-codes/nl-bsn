@@ -78,4 +78,14 @@ extension `NL.BSN Tests`.Test.`Edge Case` {
     func `a number whose weighted sum is zero passes the eleven test`() throws {
         #expect(try NL.BSN("000000012").value == "000000012")
     }
+
+    @Test
+    func `characters are checked before length`() {
+        #expect(throws: NL.BSN.Error.invalidCharacter) {
+            try NL.BSN("111 222 333")
+        }
+        #expect(throws: NL.BSN.Error.invalidCharacter) {
+            try NL.BSN("1.2")
+        }
+    }
 }
