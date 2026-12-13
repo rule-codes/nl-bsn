@@ -6,7 +6,9 @@
     extension Allocations {
         @Test
         func `NL.BSN.init(_:)`() {
-            Self.record("NL.BSN.init(_:)", expected: 0) { Benchmark.consume(try? NL.BSN("111222333")) }
+            Self.record("NL.BSN.init(_:)", expected: 0) {
+                do { Benchmark.consume(try NL.BSN("111222333")) } catch {}
+            }
         }
 
         @Test
