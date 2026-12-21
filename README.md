@@ -4,6 +4,13 @@ Use this package when you take a Dutch citizen service number (burgerservicenumm
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/nl-bsn", branch: "main")`
+- `.product(name: "NL BSN", package: "nl-bsn")`
+
 ## Products
 
 - `NL BSN` (library)
