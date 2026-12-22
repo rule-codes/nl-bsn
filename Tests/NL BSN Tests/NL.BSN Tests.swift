@@ -29,6 +29,13 @@ extension `NL.BSN Tests`.Test.Unit {
         #expect(try NL.BSN("10000021").value == "010000021")
         #expect(try NL.BSN("10000021") == NL.BSN("010000021"))
     }
+
+    @Test(arguments: [("111222333", "111222333"), ("10000021", "010000021")])
+    func `the description is the nine-digit number, which reads back`(text: String, number: String) throws {
+        let value = try NL.BSN(text)
+        #expect(String(describing: value) == number)
+        #expect(try NL.BSN(String(describing: value)) == value)
+    }
 }
 
 extension `NL.BSN Tests`.Test.`Edge Case` {
