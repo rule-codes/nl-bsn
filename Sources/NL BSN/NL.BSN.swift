@@ -1,5 +1,5 @@
 extension NL {
-    @frozen public struct BSN: Sendable, Hashable {
+    @frozen public struct BSN: Hashable {
         public let value: String
     }
 }
