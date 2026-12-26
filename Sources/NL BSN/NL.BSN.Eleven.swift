@@ -1,5 +1,5 @@
 extension NL.BSN {
-    @frozen public enum Eleven {}
+    public enum Eleven {}
 }
 
 extension NL.BSN.Eleven {
