@@ -48,4 +48,25 @@ extension `NL.BSN.Eleven Tests`.Test.`Edge Case` {
     func `a value above 9 fails`() {
         #expect(!NL.BSN.Eleven.isSatisfied(by: [1, 1, 1, 2, 2, 2, 3, 3, 14] as [UInt8]))
     }
+
+    @Test
+    func `two digits are the fewest that can pass`() {
+        #expect(NL.BSN.Eleven.isSatisfied(by: [1, 2] as [UInt8]))
+        #expect(!NL.BSN.Eleven.isSatisfied(by: [1, 3] as [UInt8]))
+    }
+
+    @Test
+    func `every number of four digits agrees with the weighted sum that defines the test`() {
+        for number in 0..<10_000 {
+            let digits = [number / 1000, number / 100 % 10, number / 10 % 10, number % 10]
+            let sum = 4 * digits[0] + 3 * digits[1] + 2 * digits[2] - digits[3]
+            #expect(NL.BSN.Eleven.isSatisfied(by: digits.map { UInt8($0) }) == sum.isMultiple(of: 11))
+        }
+    }
+
+    @Test(arguments: [10, 11, 12, 1_000, 100_000])
+    func `nines of any length agree with the weighted sum`(count: Int) {
+        let sum = 9 * (count * (count + 1) / 2 - 2)
+        #expect(NL.BSN.Eleven.isSatisfied(by: repeatElement(9, count: count)) == sum.isMultiple(of: 11))
+    }
 }

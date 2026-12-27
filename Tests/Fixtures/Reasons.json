@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/NL BSN/NL.BSN.Eleven.swift NL.BSN.Eleven.isSatisfied condition",
+    "digest": "6ca5568de0868264",
+    "claim": "unnoticeable",
+    "reason": "Both branches give the same answer for every input. sum % 11 + term and sum + term differ by a multiple of 11, and only the last line reads sum, modulo 11. With the condition negated, a sum below 1000 is reduced at once, so it stays below 1000 plus one term and cannot overflow either. The condition only decides how often the division runs.",
+    "writer": 9807
+  }
+]

@@ -5,15 +5,18 @@ extension NL.BSN {
 extension NL.BSN.Eleven {
     @inlinable
     public static func isSatisfied(by digits: some Swift.Collection<UInt8>) -> Bool {
-        guard digits.count >= 2, digits.allSatisfy({ $0 <= 9 }) else {
-            return false
-        }
-        var weight = digits.count
-        var sum = 0
+        let count = digits.count
+        guard count >= 2 else { return false }
+        var weight = UInt8(count % 11)
+        var sum: UInt = 0
+        var last: UInt8 = 0
         for digit in digits {
-            sum += Int(digit) * (weight == 1 ? -1 : weight)
-            weight -= 1
+            guard digit <= 9 else { return false }
+            let term = UInt(digit) * UInt(weight)
+            sum = sum < 1_000 ? sum + term : sum % 11 + term
+            weight = weight == 0 ? 10 : weight - 1
+            last = digit
         }
-        return sum % 11 == 0
+        return (sum % 11 + 9 * UInt(last)) % 11 == 0
     }
 }
