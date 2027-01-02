@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Finite
     import NL_BSN
     import Testing
 
@@ -19,7 +20,7 @@
 
         @Test
         func `NL.BSN.Eleven.isSatisfied(by:)`() {
-            let digits: [UInt8] = [1, 1, 1, 2, 2, 2, 3, 3, 3]
+            let digits = [1, 1, 1, 2, 2, 2, 3, 3, 3].compactMap { Finite.Ordinal<10>(exactly: $0) }
             Self.record("NL.BSN.Eleven.isSatisfied(by:)", expected: 0) {
                 Benchmark.consume(NL.BSN.Eleven.isSatisfied(by: digits))
             }
